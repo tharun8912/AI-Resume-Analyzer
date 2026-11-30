@@ -1,8 +1,14 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const connectDB = require('./config/database');
-require('dotenv').config();
+
+// Fail fast instead of signing tokens with a guessable default secret
+if (!process.env.JWT_SECRET) {
+  console.error('JWT_SECRET is not set. Copy .env.example to .env and set it.');
+  process.exit(1);
+}
 
 // Connect to database
 connectDB();
